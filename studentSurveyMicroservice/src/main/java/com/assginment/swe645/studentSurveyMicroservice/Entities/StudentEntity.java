@@ -7,6 +7,11 @@ import com.assginment.swe645.studentSurveyMicroservice.Enums.InterestSource;
 import com.assginment.swe645.studentSurveyMicroservice.Enums.LikedMostOption;
 import com.assginment.swe645.studentSurveyMicroservice.Enums.RecommendLikelihood;
 
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -62,6 +67,9 @@ public class StudentEntity {
 	private LocalDate dateOfSurvey;
 
 	@NotNull(message = "Please select what you liked most about the campus")
+	@ElementCollection(fetch = FetchType.EAGER)
+	@CollectionTable(name = "student_liked_most", joinColumns = @JoinColumn(name = "student_id"))
+	@Column(name = "option_name")
 	@Enumerated(EnumType.STRING)
 	private List<LikedMostOption> likedMost;
 
