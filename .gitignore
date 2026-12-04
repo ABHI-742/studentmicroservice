@@ -1,9 +1,0 @@
-# Eclipse workspace
-.metadata/
-# Secrets and cluster credentials
-.env
-*.kubeconfig
-kubeconfig*
-swe645hw3.yaml
-# Large media
-*.mp4
